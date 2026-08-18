@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro septiembre ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #fff0f5;
+      color: #6b3a4a;
+      text-align: center;
+    }
+
+    header {
+      padding: 35px 20px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .calendar {
+      max-width: 700px;
+      margin: 20px auto 50px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .weekday {
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 18px;
+      background: white;
+      color: #6b3a4a;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(150, 80, 100, 0.12);
+      transition: transform 0.2s;
+    }
+
+    .day:hover {
+      transform: translateY(-3px);
+    }
+
+    .locked {
+      background: #f3dce5;
+      color: #a98291;
+      cursor: not-allowed;
+    }
+
+    .empty {
+      visibility: hidden;
+    }
+
+    .heart {
+      display: block;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 500px) {
+      .calendar {
+        gap: 6px;
+        padding: 10px;
+      }
+
+      .day {
+        border-radius: 12px;
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>♡ Nuestro septiembre ♡</h1>
+    <p class="subtitle">
+      Una pequeña sorpresa para cada día...
+    </p>
+  </header>
+
+  <div class="calendar" id="calendar"></div>
+
+  <script>
+    const calendar = document.getElementById("calendar");
+
+    const year = 2026;
+    const month = 8; // Septiembre (enero = 0)
+
+    const today = new Date();
+    const currentDate =
+      new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    const weekdays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+    weekdays.forEach(day => {
+      const element = document.createElement("div");
+      element.className = "weekday";
+      element.textContent = day;
+      calendar.appendChild(element);
+    });
+
+    const firstDay = new Date(year, month, 1);
+    let startingDay = firstDay.getDay();
+
+    // Convertir domingo = 0 a lunes = 0
+    startingDay = startingDay === 0 ? 6 : startingDay - 1;
+
+    for (let i = 0; i < startingDay; i++) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      calendar.appendChild(empty);
+    }
+
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let day = 1; day <= daysInMonth; day++) {
+
+      const button = document.createElement("button");
+      button.className = "day";
+
+      const dayDate = new Date(year, month, day);
+
+      if (dayDate <= currentDate) {
+        button.innerHTML = `${day}<span class="heart">♡</span>`;
+
+        button.addEventListener("click", () => {
+          alert("Aquí irá la sorpresa del día " + day + " 💗");
+        });
+
+      } else {
+        button.classList.add("locked");
+        button.innerHTML = `${day}<span class="heart">🔒</span>`;
+        button.disabled = true;
+      }
+
+      calendar.appendChild(button);
+    }
+  </script>
+
+</body>
+  </html>
